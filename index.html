@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>镜卡 Shotcard</title>
+    <meta
+      name="description"
+      content="在浏览器里写分镜提示词，导出 Markdown。数据只留在本地。"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <p class="mark">Shotcard</p>
+        <h1>镜卡</h1>
+      </div>
+      <div class="actions">
+        <button type="button" id="example" class="ghost">填入示例</button>
+        <button type="button" id="clear" class="ghost">清空</button>
+        <button type="button" id="copy" class="solid">复制文稿</button>
+        <button type="button" id="download" class="solid">下载 Markdown</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="editor" aria-label="分镜编辑">
+        <label>
+          标题
+          <input id="title" type="text" maxlength="80" placeholder="这条片子叫什么" />
+        </label>
+        <label>
+          风格
+          <textarea id="style" rows="3" maxlength="400" placeholder="媒介、节奏、色彩与光线"></textarea>
+        </label>
+        <label>
+          人物、场景与道具
+          <textarea id="cast" rows="4" maxlength="800" placeholder="谁在画面里，穿着什么，在什么地方，手里有什么"></textarea>
+        </label>
+        <div class="shot-head">
+          <h2>镜头</h2>
+          <button type="button" id="add" class="ghost">添加一镜</button>
+        </div>
+        <div id="shots"></div>
+      </section>
+      <section class="preview" aria-label="文稿预览">
+        <h2>文稿</h2>
+        <pre id="output"></pre>
+      </section>
+    </main>
+    <p id="toast" class="toast" role="status"></p>
+    <script src="app.js"></script>
+  </body>
+</html>
